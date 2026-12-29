@@ -125,6 +125,15 @@ test('should unMask currency', () => {
   expect(received).toBe(expected)
 })
 
+test.each([
+  ['$0.05', '005'],
+  ['$0.50', '050'],
+  ['$00', '00'],
+  ['$90,071,992,547,409.93', '9007199254740993'],
+])('should preserve all currency digits in %s', (input, expected) => {
+  expect(unMask(input, 'currency')).toBe(expected)
+})
+
 test('should unMask an empty currency value to zero', () => {
   const expected = '0'
   const received = unMask('', 'currency')

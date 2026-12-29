@@ -14,12 +14,8 @@ function unMask(value: string, type: 'custom' | 'currency' = 'custom') {
   if (type === 'currency') {
     if (!value) return '0'
 
-    const unMaskedValue = value.replace(/\D/g, '')
-    if (!unMaskedValue) return '0'
-
-    const number = parseInt(unMaskedValue.trimStart())
-
-    return number.toString()
+    // Keep leading zeros and digits beyond Number.MAX_SAFE_INTEGER.
+    return value.replace(/\D/g, '') || '0'
   }
 
   return value.replace(/\W/g, '')
